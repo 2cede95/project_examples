@@ -14,3 +14,5 @@ def plot_data(x: np.ndarray, y: np.ndarray, y_model: np.ndarray, n_epochs: int):
     ax.legend()
     plt.show()
 
+    fig.savefig("plot.png", format="png")
+

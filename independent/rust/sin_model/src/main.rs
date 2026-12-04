@@ -2,6 +2,8 @@
 
 Simple sin model in Rust. Plot via matplotlib using python.
 
+Must include command-line argument for the number of epochs i.e. cargo run --release -- 1000
+
 */
 
 mod model;
@@ -12,9 +14,11 @@ use pyo3::prelude::*;
 
 fn main() {
 
+    let args: Vec<String> = std::env::args().collect();
+    let n_epochs = args.get(1).unwrap().parse::<usize>().unwrap();
+
     let x_data = Array1::linspace(0., 2. * std::f64::consts::PI, 1000);
     let sin_data = x_data.clone().sin();
-    let n_epochs = 1000usize;
     let seed = 42u64;
 
     let mut sin_model = Model::new(
